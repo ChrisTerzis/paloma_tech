@@ -46,6 +46,7 @@ const PRICING_TIERS = [
       "Custom Reporting Templates",
       "Priority 24/7 Support",
       "2 Consulting Hours",
+      "AI chatbot 10 inquiries per user"
     ],
     cta: "Contact Sales",
     ctaKind: "primary",
@@ -61,8 +62,8 @@ const PRICING_TIERS = [
       "Connect existing systems with API access, AI chat and custom dashboards.",
     features: [
       "Full Software Package",
-      "Open API Capability",
-      "AI Integration and Chat",
+      "API Integration Capability",
+      "AI chatbot 30 inquiries per user",
       "Custom Dashboards",
       "10 Consulting Hours",
     ],
@@ -363,7 +364,7 @@ function DocIcon({ className = "" }) {
 export default function LandingPage() {
   const { openLogin } = useLoginModal();
   const [billing, setBilling] = useState("monthly");
-  const [featureComparisonOpen, setFeatureComparisonOpen] = useState(false);
+  // const [featureComparisonOpen, setFeatureComparisonOpen] = useState(false);
   const [promoVideoOpen, setPromoVideoOpen] = useState(false);
   const [testimonialIndex, setTestimonialIndex] = useState(0);
   const [testimonialPaused, setTestimonialPaused] = useState(false);
@@ -832,6 +833,7 @@ export default function LandingPage() {
             </div>
           </div>
 
+          {/*
           <div className="mx-auto mt-16 max-w-6xl sm:mt-20" data-aos="fade-up" data-aos-delay="120">
             <h3
               id="feature-comparison-heading"
@@ -943,6 +945,7 @@ export default function LandingPage() {
               </div>
             </div>
           </div>
+          */}
         </section>
 
         <section
@@ -1021,6 +1024,45 @@ export default function LandingPage() {
                   <path d="M9 18l6-6-6-6" />
                 </svg>
               </button>
+            </div>
+          </div>
+        </section>
+
+        <section className={`${section} scroll-mt-24 pt-4 md:pt-8`} id="founder" aria-labelledby="founder-heading">
+          <div className="relative mx-auto max-w-5xl" data-aos="fade-up">
+            <div className="relative overflow-hidden rounded-[1.75rem] bg-[#eef4fb] px-6 py-8 sm:rounded-[2rem] sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+              <div
+                className="pointer-events-none absolute left-0 top-0 h-36 w-36 rounded-br-[2.25rem] bg-sky-100 sm:h-52 sm:w-52"
+                aria-hidden={true}
+              />
+              <div className="relative grid items-start gap-8 md:grid-cols-[minmax(0,240px)_1fr] md:gap-12 lg:grid-cols-[minmax(0,260px)_1fr] lg:gap-16">
+                <div className="relative mx-auto w-full max-w-[240px] md:mx-0 md:max-w-none">
+                  <img
+                    src="/images/Professional Office Portrait with Warm Smile 3.png"
+                    alt="Noah Hobbs, Founder of Paloma Tech"
+                    className="aspect-square w-full rounded-3xl object-cover object-[center_20%] shadow-sm"
+                    width="560"
+                    height="560"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="text-center md:text-left">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+                    A message from our founder
+                  </p>
+                  <h2
+                    id="founder-heading"
+                    className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-[2.05rem] lg:leading-[1.2]"
+                  >
+                    Built for the field. Made for the people in it.
+                  </h2>
+                  <p className="mx-auto mt-4 max-w-xl text-pretty text-base leading-relaxed text-slate-600 sm:text-lg md:mx-0">
+                    After years working in the field, I saw how disconnected reporting, inventory, and daily operations can be. I founded Paloma Tech to bring those tools into one practical platform—helping field and office teams stay aligned and get more done.
+                  </p>
+                  <p className="mt-6 font-bold text-slate-900">Noah Hobbs</p>
+                  <p className="mt-0.5 text-sm text-slate-500">Founder, Paloma Tech</p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
