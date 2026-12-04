@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { useLoginModal } from "../context/LoginModalContext.jsx";
+import { APP_LOGIN_URL } from "../lib/appLoginUrl.js";
 
 function scrollToHash(e, hash) {
   e.preventDefault();
@@ -55,7 +55,6 @@ const mobileNavLink =
 
 export default function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { openLogin } = useLoginModal();
   const location = useLocation();
 
   const closeMobileMenu = () => setMobileMenuOpen(false);
@@ -77,11 +76,6 @@ export default function SiteHeader() {
       window.removeEventListener("keydown", onKey);
     };
   }, [mobileMenuOpen]);
-
-  const openLoginFromMenu = () => {
-    closeMobileMenu();
-    openLogin();
-  };
 
   return (
     <header className="sticky top-0 z-50">
@@ -118,13 +112,12 @@ export default function SiteHeader() {
             </NavHashLink>
           </nav>
           <div className="flex shrink-0 items-center gap-3">
-            <button
-              type="button"
+            <a
+              href={APP_LOGIN_URL}
               className="hidden rounded-lg bg-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-deep lg:inline-flex"
-              onClick={openLogin}
             >
               Log in
-            </button>
+            </a>
             <button
               type="button"
               className="-mr-2 inline-flex items-center justify-center rounded-lg p-2 text-slate-800 transition-colors hover:bg-slate-100 lg:hidden"
@@ -161,13 +154,13 @@ export default function SiteHeader() {
           <NavHashLink hash="#testimonials" className={mobileNavLink} onNavigate={closeMobileMenu}>
             Testimonials
           </NavHashLink>
-          <button
-            type="button"
+          <a
+            href={APP_LOGIN_URL}
             className="mt-4 rounded-lg bg-navy px-3 py-3 text-center text-base font-semibold text-white transition-colors hover:bg-navy-deep"
-            onClick={openLoginFromMenu}
+            onClick={closeMobileMenu}
           >
             Log in
-          </button>
+          </a>
         </nav>
       </div>
     </header>

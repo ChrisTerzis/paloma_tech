@@ -392,6 +392,28 @@ export default function LandingPage() {
         <section className="relative rounded-2xl flex min-h-[min(560px,85vh)] items-center justify-center overflow-hidden px-4 py-16 sm:px-8 lg:px-12" aria-labelledby="hero-title">
           <div className="absolute brightness-50 inset-0 bg-[url('/images/paloma-banner.jpg')] bg-cover bg-center" role="img" aria-label="Hero banner" />
           <div className="absolute inset-0 bg-gradient-to-b from-[rgb(15,42,72)]/72 to-[rgb(15,26,46)]/82" aria-hidden={true} />
+          <div className="absolute inset-x-3 top-3 z-20 flex items-start justify-between gap-3 sm:inset-x-5 sm:top-5 lg:inset-x-6 lg:top-6">
+            <div className="flex min-w-0 max-w-[min(calc(100vw-8rem),22rem)] items-center gap-2.5 rounded-2xl border border-slate-200/80 bg-white px-2.5 py-2 shadow-[0_8px_24px_-8px_rgba(15,23,42,0.35)] sm:gap-3.5 sm:px-3.5 sm:py-2.5">
+              <img
+                src="/images/design-masterprize-2026-winner.png"
+                alt=""
+                className="h-11 w-11 shrink-0 rounded-lg object-contain sm:h-14 sm:w-14"
+                width="56"
+                height="56"
+              />
+              <div className="min-w-0 text-left">
+                <p className="text-[13px] font-bold leading-tight text-slate-900 sm:text-base">
+                  2026 Design MasterPrize Winner
+                </p>
+                <p className="mt-0.5 text-[11px] leading-snug text-slate-500 sm:text-sm">
+                  Award-winning user interface design
+                </p>
+              </div>
+            </div>
+            <p className="shrink-0 rounded-full bg-sky-100 px-3 py-1.5 text-xs font-semibold text-navy-deep shadow-[0_8px_24px_-8px_rgba(15,23,42,0.35)] sm:px-3.5 sm:py-2 sm:text-sm">
+              14 days free trial
+            </p>
+          </div>
           <div className="relative z-10 mx-auto w-full max-w-4xl px-2 text-center">
             <h1 id="hero-title" className="text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl" data-aos="fade-in">
               Revolutionize Your Drilling Operations Today
@@ -520,15 +542,29 @@ export default function LandingPage() {
               A centralized platform to track, monitor, and manage all aspects of your field operations in real-time.
             </p>
           </div>
-          <div className="relative mx-auto max-w-4xl" data-aos="fade-up" data-aos-delay="100">
-            <img
-              className="w-full pb-12"
-              src="/images/Laptop.png"
-              alt="Laptop displaying operations software dashboard"
-              width="1000"
-              height="620"
-              loading="lazy"
-            />
+          <div className="relative mx-auto max-w-4xl pb-12" data-aos="fade-up" data-aos-delay="100">
+            <div className="relative">
+              <img
+                className="w-full"
+                src="/images/Laptop.png"
+                alt=""
+                width="1000"
+                height="620"
+                loading="lazy"
+              />
+              <div
+                className="pointer-events-none absolute top-[15.79%] left-[23.83%] z-[1] h-[61.2%] w-[51.73%] overflow-hidden rounded-[3px] sm:rounded-[5px]"
+              >
+                <img
+                  src="/images/paloma-dashboard.png"
+                  alt="Laptop displaying Paloma Tech operations dashboard"
+                  className="h-full w-full object-cover object-left-top"
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                />
+              </div>
+            </div>
             <button
               type="button"
               className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/25 transition-colors hover:bg-navy-deep sm:bottom-6 sm:px-5 sm:py-3 sm:text-base"
